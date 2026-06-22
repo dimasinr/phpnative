@@ -1,6 +1,13 @@
 <?php
 require_once './config/test.php';
 
+session_start();
+
+if (!isset($_SESSION['username'])) {
+    header("Location: login.php");
+    exit;
+}
+
 $db = new db();
 
 $result = $db->query("SELECT * from user");
@@ -32,6 +39,11 @@ if (isset($_POST['create_user'])) {
     }
 </style>
 <body>
+    <a href="login.php">Login</a>
+    <br>
+    <form action="./auth/auth.php" method="post">
+        <input type="submit" value="logout" name="logout">
+    </form>
     <h1>User</h1>
     <button>
         <form action="" method="post">
@@ -55,7 +67,6 @@ if (isset($_POST['create_user'])) {
                 <td><?= $row['password']; ?></td>
                 <td>
                     <a href="edit.php?username=<?= $row['username']; ?>">Edit</a>
-                    
                 </td>
             </tr>
             <?php endwhile; ?>

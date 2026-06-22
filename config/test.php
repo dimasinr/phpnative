@@ -1,6 +1,6 @@
 <?php
 class db{
-    private $hostname = 'localhost';
+    private $host = 'localhost';
     private $dbname = 'ujikom';
     private $user = 'root';
     private $password = '';
@@ -8,8 +8,10 @@ class db{
     public $conn;
 
     function __construct(){
-        $this->conn = new mysqli($this->hostname, $this->user, $this->password, $this->dbname);
-        return $this->conn;
+        $this->conn = new mysqli($this->host, $this->user, $this->password, $this->dbname);
+        if($this->conn->connect_error){
+            die("koneksi gagal : ");
+        }
     }
 
     function query($q){
@@ -17,6 +19,7 @@ class db{
     }
 
 }
+
 
 
 ?>
